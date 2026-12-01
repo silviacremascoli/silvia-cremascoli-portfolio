@@ -36,13 +36,20 @@ const socialLinks = [
 ---
 
 <Container size="full">
-  <footer class:list={{ "contact-footer": compact }}>
+  <footer
+    class:list={[
+      "cui-mb-48 cui-px-32 cui-px-sm-0 cui-border-t cui-border-primary",
+      compact
+        ? "cui-mx-auto cui-pt-32 cui-mt-64 cui-mt-lg-24"
+        : "cui-mt-lg-64 cui-border-t-lg-0",
+    ]}
+  >
     {
       !compact && (
         <div class="cui-flex cui-justify-center">
           <a
             href="mailto:silcremascoli@gmail.com"
-            class="email-link"
+            class="cui-mt-48 cui-mb-24 cui-no-underline cui-text-[22px] cui-text-primary-active cui-font-medium cui-transition-normal"
             title="Email Silvia Cremascoli"
           >
             silcremascoli@gmail.com
@@ -50,7 +57,7 @@ const socialLinks = [
         </div>
       )
     }
-    <div class="social-links cui-flex cui-justify-center">
+    <div class="cui-flex cui-justify-center cui-gap-32">
       {
         socialLinks.map((link) => (
             <Button
@@ -66,13 +73,13 @@ const socialLinks = [
         ))
       }
     </div>
-    <p class:list={["cui-text-center", compact ? "cui-mt-xl" : "cui-mt-3xl", "cui-text-base cui-line-height-tight"]}>
+    <p class:list={["cui-text-center cui-opacity-[0.7]", compact ? "cui-mt-24" : "cui-mt-48", "cui-text-base cui-line-height-tight"]}>
       Coded by Silvia Cremascoli and open-sourced on
       <a
         href="https://github.com/silviacremascoli/silvia-cremascoli-portfolio"
         target="_blank"
         title="GitHub Silvia Cremascoli"
-        class="github-link">GitHub</a
+        class="cui-rounded-sm cui-underline cui-text-primary-active cui-hover-text-text cui-transition-normal">GitHub</a
       >
     </p>
   </footer>

@@ -18,13 +18,17 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
   description="I'm a front-end developer with a passion for web design and knowledge in JavaScript, React.js, Vue.js, TypeScript, Storybook and Twig Templates. Check my projects and contact me to work together!"
   page="home"
 >
-  <div class="hero">
-    <Heading level="display1" class="cui-mt-lg"><span class="my-name">Silvia Cremascoli</span></Heading>
-    <Heading level={2} class="cui-mt-3xl">
+  <div class="hero cui-text-center cui-bg-gradient-primary-secondary cui-pt-48 cui-pb-64 cui-p-lg-96">
+    <Heading level="display1" class="cui-mt-16"><span class="my-name">Silvia Cremascoli</span></Heading>
+    <Heading
+      level={2}
+      fontFamily="text"
+      class="cui-mt-48 cui-font-normal cui-text-xl cui-text-lg-2xl cui-line-height-[1.6] cui-line-height-lg-normal cui-px-48 cui-px-lg-0"
+    >
       Front-End Developer, <span class="cui-text-nowrap">based in Graz <span aria-label="Austria" role="img">🇦🇹</span></span>
     </Heading>
-    <div class="cui-mt-xl">
-      <div class="languages">
+    <div class="cui-mt-24">
+      <div class="cui-flex cui-justify-center cui-gap-24 cui-text-primary-active">
         {
           languages.map((language) => (
             <Icon
@@ -42,7 +46,7 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
         }
       </div>
     </div>
-    <div class="cui-mt-xl">
+    <div class="cui-mt-24">
         <Button size="large" shape="pill" href="/contact" title="Contact Silvia Cremascoli">
             Contact me!
         </Button>
@@ -54,13 +58,17 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
     <Icon icon="code-branch" color="inverse" ariaHidden={true} />
     <Icon icon="keyboard" color="inverse" ariaHidden={true} />
   </div>
-  <Container size="full" queryable className="content-container cui-text-center cui-text-left-lg">
+  <Container
+    size="full"
+    queryable
+    className="content-container cui-px-12 cui-pb-10 cui-pt-lg-48 cui-pb-lg-48 cui-px-lg-24 cui-text-center cui-text-left-lg"
+  >
     <Row className="cui-mt-0">
       <Col lg={6}>
-        <div class="about-me">
-          <Heading level={2} class="cui-mb-xl">About me</Heading>
-          <Paragraph class="cui-mb-3xl">
-            <span class="cui-block cui-mb-lg">
+        <div class="cui-my-48 cui-mt-lg-24 cui-mr-lg-10 cui-mb-lg-32 cui-ml-lg-0">
+          <Heading level={2} class="cui-mb-24">About me</Heading>
+          <Paragraph class="cui-mb-48 cui-mx-24 cui-mx-lg-0">
+            <span class="cui-block cui-mb-16">
               What about me? Well, I love languages (spoken by humans or not 🤖), technology, and
               improving things for the better. That's why after working many years as a
               <strong>translator</strong> and <strong>content manager</strong>
@@ -68,12 +76,12 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
               on a new journey to learn programming languages and I became a
               <strong>committed front-end developer</strong>.
             </span>
-            <span class="cui-block cui-mb-lg">
+            <span class="cui-block cui-mb-16">
               Since a translator must be particularly precise in the delivery of words and meanings
               into another language, I bring the same <strong>accuracy</strong> and
               <strong>attention to detail</strong> into my code.
             </span>
-            <span class="cui-block cui-mb-lg">
+            <span class="cui-block cui-mb-16">
               Over the past three years I built <strong>UI component libraries</strong> and
               <strong>design systems</strong>
               with <strong>Storybook and Twig templates</strong>, integrated into enterprise
@@ -83,7 +91,7 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
               <strong>accessible to everyone (WCAG 2.1 AA)</strong>
               — because a beautiful interface that only some people can use is only half the job.
             </span>
-            <span class="cui-block cui-mb-lg">
+            <span class="cui-block cui-mb-16">
               I speak Italian, German, English, and Spanish, and bring that
               <strong>multilingual perspective</strong> to clear interface copy and user experiences that
               work across cultures.
@@ -91,7 +99,7 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
             I am committed to <strong>constant learning</strong> and personal development, because monotony
             is just too boring for me 😉
           </Paragraph>
-          <div class="about-links cui-mt-2xl">
+          <div class="cui-mt-32 cui-flex cui-flex-wrap cui-justify-center cui-justify-start-lg cui-gap-16 cui-gap-lg-24">
             <Button
                 shape="pill"
                 href="https://drive.google.com/file/d/1GErs_AAYWhfZPVALLyCl7tc8_PYl6bvS/view?usp=drive_link"
@@ -121,7 +129,7 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
       </Col>
       <Col
         lg={6}
-        className="personal-image"
+        className="cui-flex cui-items-center cui-justify-center"
         data-aos="zoom-in"
         data-aos-duration="1000"
         data-aos-easing="ease-in-sine"
@@ -129,7 +137,7 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
         <Image
           src={images["../assets/images/portrait.png"]}
           alt="Silvia Cremascoli"
-          class="cui-img-fluid portrait wrap"
+          class="cui-img-fluid cui-rounded-full cui-mb-48 cui-mb-lg-0 cui-max-w-350 cui-max-w-sm-450 cui-max-w-lg-500"
           widths={[400, 800]}
           sizes="(min-width: 992px) 50vw, 100vw"
           loading="lazy"
@@ -139,8 +147,8 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
     </Row>
   </Container>
   <Curve variant="green" />
-  <div class="projects cui-text-center cui-text-left-lg">
-    <Container size="full" queryable className="cui-px-md">
+  <div class="cui-bg-secondary cui-pt-80 cui-text-center cui-text-left-lg">
+    <Container size="full" queryable className="cui-px-12">
       {
         featuredProjects.map((project, index) => {
           const imageOnLeft = index % 2 === 0;
@@ -163,9 +171,9 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
           );
           const description = (
             <Col lg={6}>
-              <div class="project-description cui-px-md">
-                <Heading level={2} class="cui-mb-xl" id={project.homeTitleId}>{project.homeTitle}{project.homeStatus && <span class="cui-block cui-text-3xl cui-mt-lg">({project.homeStatus})</span>}</Heading>
-                <Paragraph class="cui-mb-xl cui-text-muted">{project.homeDescription}</Paragraph>
+              <div class="cui-px-12 cui-px-lg-64">
+                <Heading level={2} class="cui-mb-24" id={project.homeTitleId}>{project.homeTitle}{project.homeStatus && <span class="cui-block cui-text-3xl cui-mt-16">({project.homeStatus})</span>}</Heading>
+                <Paragraph class="cui-mb-24 cui-text-muted">{project.homeDescription}</Paragraph>
                 <div>
                   <Button shape="pill" href="/work" variant="outline" title={project.homeCta}>
                     {project.homeCta}
@@ -176,7 +184,7 @@ const featuredProjects = projects.filter((project) => project.homeDescription);
           );
 
           return (
-            <Row alignItems="center" className="cui-mb-3xl">
+            <Row alignItems="center" className="cui-mb-48 cui-mb-lg-80">
               {imageOnLeft ? [image, description] : [description, image]}
             </Row>
           );

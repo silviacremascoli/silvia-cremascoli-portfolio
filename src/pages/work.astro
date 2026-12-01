@@ -18,52 +18,54 @@ const images = import.meta.glob<ImageMetadata>("../assets/images/*.png", { eager
   description="Find here all the front-end development projects that Silvia Cremascoli has been working on."
   page="work"
 >
-  <Container size="full" queryable className="content-container work cui-text-center cui-text-left-lg">
-    <div class="cui-mt-0 cui-mb-0 cui-mx-2xl cui-text-center">
-      <Heading level={1} class="cui-mb-3xl work-title">My latest projects</Heading>
+  <Container
+    size="full"
+    queryable
+    className="content-container cui-px-12 cui-pb-10 cui-pt-lg-48 cui-pb-lg-48 cui-px-lg-24 cui-text-center cui-text-left-lg"
+  >
+    <div class="cui-mt-0 cui-mb-0 cui-mx-32 cui-text-center">
+      <Heading level={1} class="cui-mb-48 cui-mt-48 cui-px-32 cui-px-sm-0">My latest projects</Heading>
       <br />
       <div>
         <Row>
           {
             projects.map((project) => (
-              <Col md={6} className="cui-mb-3xl">
-                <article class="project-card">
-                  <Image
-                    src={images[`../assets/images/${project.img}.png`]}
-                    widths={[400, 800]}
-                    sizes="(min-width: 768px) 45vw, 100vw"
-                    alt={`Screenshot of ${project.alt}`}
-                    class="project-image cui-rounded-md cui-mb-xl"
-                    id={project.id}
-                    data-aos="zoom-in"
-                    data-aos-duration="2000"
-                    data-aos-easing="ease-in-sine"
-                  />
-                  <Heading level={2} fontFamily="text" class="project-title cui-text-center cui-mb-sm">{project.name}</Heading>
-                  <Subtitle class="project-subtitle cui-text-base cui-text-center cui-mt-xs cui-mb-lg">
-                    Built with {project["built-with"]}
-                  </Subtitle>
-                  <div class="project-actions">
-                    <Button
-                      shape="pill"
-                      size="medium"
-                      href={project.link}
-                      target="_blank"
-                      ariaLabel={`Check it out: ${project.name}`}
-                    >
-                      Check it out
-                    </Button>
-                    <Button
-                      shape="pill"
-                      variant="outline"
-                      href={project.github}
-                      target="_blank"
-                      aria-label={`See code on GitHub for ${project.name}`}
-                    >
-                      See code on GitHub
-                    </Button>
-                  </div>
-                </article>
+              <Col md={6} as="article" className="cui-mb-48 cui-flex cui-flex-col cui-items-center">
+                <Image
+                  src={images[`../assets/images/${project.img}.png`]}
+                  widths={[400, 800]}
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                  alt={`Screenshot of ${project.alt}`}
+                  class="cui-img-fluid cui-aspect-square cui-object-cover cui-rounded-md cui-mb-24"
+                  id={project.id}
+                  data-aos="zoom-in"
+                  data-aos-duration="2000"
+                  data-aos-easing="ease-in-sine"
+                />
+                <Heading level={2} fontFamily="text" class="cui-flex cui-items-center cui-justify-center cui-text-center cui-text-balance cui-line-height-compact cui-text-[22px] cui-mb-8">{project.name}</Heading>
+                <Subtitle class="cui-text-base cui-text-center cui-text-balance cui-line-height-compact cui-mt-4 cui-mb-16">
+                  Built with {project["built-with"]}
+                </Subtitle>
+                <div class="cui-flex cui-flex-col cui-flex-row-lg cui-items-center cui-justify-center cui-gap-12 cui-mt-auto">
+                  <Button
+                    shape="pill"
+                    size="medium"
+                    href={project.link}
+                    target="_blank"
+                    ariaLabel={`Check it out: ${project.name}`}
+                  >
+                    Check it out
+                  </Button>
+                  <Button
+                    shape="pill"
+                    variant="outline"
+                    href={project.github}
+                    target="_blank"
+                    aria-label={`See code on GitHub for ${project.name}`}
+                  >
+                    See code on GitHub
+                  </Button>
+                </div>
               </Col>
             ))
           }
@@ -72,19 +74,23 @@ const images = import.meta.glob<ImageMetadata>("../assets/images/*.png", { eager
     </div>
   </Container>
   <Curve variant="green" />
-  <div class="skills">
-    <Container size="full" queryable className="content-container cui-text-center cui-text-left-lg">
+  <div class="cui-bg-secondary">
+    <Container
+      size="full"
+      queryable
+      className="content-container cui-px-12 cui-pb-10 cui-pt-lg-48 cui-pb-lg-48 cui-px-lg-24 cui-text-center cui-text-left-lg"
+    >
       <div>
-      <Row justifyContent="center" className="cui-mb-3xl">
+      <Row justifyContent="center" className="cui-mb-48">
         {
           skillGroups.map((group) => (
             <Col
               span={12}
               md={6}
               lg={4}
-              className="cui-text-center cui-flex cui-flex-col cui-gap-xl"
+              className="cui-text-center cui-flex cui-flex-col cui-gap-24"
             >
-              <Heading level={2}>{group.title}</Heading>
+              <Heading level={2} class="cui-mt-32 cui-mt-lg-0">{group.title}</Heading>
               {group.items.map((item, itemIndex) => (
                 <Paragraph
                   class="cui-text-lg cui-text-center"
@@ -94,7 +100,7 @@ const images = import.meta.glob<ImageMetadata>("../assets/images/*.png", { eager
                   data-aos-duration="2000"
                   data-aos-easing="ease-in-sine"
                 >
-                  <Icon icon={item.icon} size="xl" ariaHidden={true} className="cui-mr-sm" />
+                  <Icon icon={item.icon} size="xl" ariaHidden={true} className="cui-mr-8" />
                   <span>{item.name}</span>
                 </Paragraph>
               ))}

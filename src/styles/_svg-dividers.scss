@@ -1,11 +1,9 @@
 @use "variables";
 
 .white-curve {
-  background: variables.$secondary-color;
   fill: variables.$quinary-color;
 }
 
 .green-curve {
-  background: variables.$quinary-color;
   fill: variables.$secondary-color;
 }

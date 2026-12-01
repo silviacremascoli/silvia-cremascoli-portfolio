@@ -35,7 +35,7 @@ const { title, description, page } = Astro.props;
     <meta name="description" content={description} />
     <ClientRouter />
   </head>
-  <body class="cui-theme--sage">
+  <body class="cui-theme--sage cui-bg-background cui-overflow-x-clip">
     <a class="cui-visually-hidden-focusable skip-link" href="#main-content">Skip to main content</a>
     <Nav current={page} />
     <main id="main-content">

@@ -1,83 +1,12 @@
-@use "mixins";
-@use "variables";
-
 .contact-details {
-  h1 {
-    margin-top: mixins.rem(40);
-    padding: 0 mixins.rem(20);
-
-    @include mixins.media-breakpoint-up(lg) {
-      margin-top: mixins.rem(30);
-    }
-  }
-
   // Column headings stay smaller than the global h2/h3 scale: fluid, capped
-  // at the previous fixed sizes (36px / 24px) from ~800px up.
+  // at the previous fixed sizes (36px / 24px) from ~800px up. The library's
+  // cui-text-fluid-* clamps don't match these exact values, so they stay.
   h2 {
     font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.25rem);
   }
 
   h3 {
     font-size: clamp(1.25rem, 1.1rem + 1vw, 1.5rem);
-  }
-
-  .contact-form {
-    border-right: none;
-    margin: 0 0 mixins.rem(40);
-    padding: 0 mixins.rem(20);
-    text-align: left;
-    color: variables.$quaternary-color;
-
-    @include mixins.media-breakpoint-up(sm) {
-      padding: 0 mixins.rem(80);
-    }
-
-    @include mixins.media-breakpoint-up(lg) {
-      border-right: 1px solid variables.$primary-color;
-      padding: 0 mixins.rem(40);
-    }
-
-    select {
-      color: variables.$quaternary-color;
-    }
-
-    select,
-    textarea {
-      border-color: variables.$quaternary-color;
-    }
-
-    .form-control:focus,
-    .form-select:focus {
-      border: 2px solid variables.$quaternary-color;
-      box-shadow: none;
-      outline: none !important;
-      outline-offset: 0 !important;
-    }
-  }
-
-  .contact-link {
-    color: variables.$quaternary-color;
-    text-decoration: underline;
-    border-radius: mixins.rem(4);
-    transition: variables.$transition;
-
-    &:focus-visible {
-      outline: 3px solid variables.$quaternary-color;
-      outline-offset: 3px;
-    }
-
-    &:hover {
-      color: variables.$tertiary-color;
-    }
-  }
-}
-
-.contact-footer {
-  margin: mixins.rem(80) auto mixins.rem(50) auto;
-  padding-top: mixins.rem(35);
-  border-top: 1px solid variables.$primary-color;
-
-  @include mixins.media-breakpoint-up(lg) {
-    margin-top: mixins.rem(50);
   }
 }

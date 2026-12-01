@@ -1,19 +1,9 @@
-@use "mixins";
 @use "variables";
 
 .hero {
-  background: linear-gradient(
-    180deg,
-    rgb(182, 205, 189) 0%,
-    rgb(242, 249, 241) 100%
-  );
-  text-align: center;
-  padding: mixins.rem(40) 0 mixins.rem(60) 0;
-
-  @include mixins.media-breakpoint-up(lg) {
-    padding: mixins.rem(100);
-  }
-
+  // Background gradient, responsive padding, h2 type scale and the languages
+  // row are all cui-* utilities in index.astro now. Only the gradient-text
+  // effect stays: the library has no text-gradient utility.
   .my-name {
     background-image: linear-gradient(
       to right,
@@ -28,26 +18,5 @@
     -webkit-text-fill-color: transparent;
     -moz-text-fill-color: transparent;
     -webkit-text-stroke: 1px variables.$quaternary-color;
-  }
-
-  h2 {
-    font-family: variables.$default-font-family;
-    font-weight: variables.$font-weight-normal;
-    font-size: mixins.rem(20);
-    line-height: 1.6;
-    padding: 0 mixins.rem(48);
-
-    @include mixins.media-breakpoint-up(lg) {
-      font-size: mixins.rem(24);
-      line-height: 1.5;
-      padding: 0;
-    }
-  }
-
-  .languages {
-    display: flex;
-    justify-content: center;
-    gap: mixins.rem(24);
-    color: var(--cui-color-primary-active);
   }
 }

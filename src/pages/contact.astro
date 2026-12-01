@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Heading from "../components/Heading.astro";
 import Paragraph from "../components/Paragraph.astro";
-import { Button, Icon, Label, Input, Container, Row, Col } from "core-ui-library/vue";
+import { Button, Icon, Label, Input, Select, Textarea, Container, Row, Col } from "core-ui-library/vue";
 ---
 
 <Layout
@@ -10,62 +10,76 @@ import { Button, Icon, Label, Input, Container, Row, Col } from "core-ui-library
   description="Find here all the contact details to work with Silvia Cremascoli."
   page="contact"
 >
-  <Container size="full" queryable className="contact-details content-container cui-text-center cui-text-left-lg">
-    <Heading level={1} class="cui-text-center cui-mt-lg">
-      <span class="cui-block cui-mb-sm" aria-hidden="true">👋</span>
+  <Container
+    size="full"
+    queryable
+    className="contact-details content-container cui-px-12 cui-pb-10 cui-pt-lg-48 cui-pb-lg-48 cui-px-lg-24 cui-text-center cui-text-left-lg"
+  >
+    <Heading level={1} class="cui-text-center cui-mt-48 cui-px-24 cui-mt-lg-32">
+      <span class="cui-block cui-mb-8" aria-hidden="true">👋</span>
       <span>Let's get in touch!</span>
     </Heading>
     <Container size="full" queryable>
-      <Row className="cui-mt-3xl">
-        <Col lg={6} className="contact-form">
-          <Heading level={2} class="cui-mb-3xl cui-text-center cui-text-left-lg">Write me a message</Heading>
+      <Row className="cui-mt-48">
+        <Col
+          lg={6}
+          className="cui-text-left cui-text-primary-active cui-mb-48 cui-px-24 cui-px-sm-80 cui-px-lg-48 cui-border-r-lg cui-border-primary"
+        >
+          <Heading level={2} class="cui-mb-48 cui-text-center cui-text-left-lg">Write me a message</Heading>
           <form method="POST" name="contact" netlify data-astro-reload>
             <div class="cui-form-group">
               <Label color="primary" for="name-surname">Name and surname:&#8203;</Label>
-              <Input type="text" class="cui-mt-sm" id="name-surname" name="name" required />
+              <Input type="text" class="cui-mt-8" id="name-surname" name="name" required />
             </div>
             <div class="cui-form-group">
               <Label color="primary" for="email-address">Email address:&#8203;</Label>
-              <Input type="email" class="cui-mt-sm" id="email-address" name="email" required />
+              <Input type="email" class="cui-mt-8" id="email-address" name="email" required />
             </div>
             <div class="cui-form-group">
               <Label color="primary" for="I-want-to">I want to:</Label>
-              <select class="form-select cui-mt-sm" id="I-want-to" name="offer" required>
-                <option>Discuss a role</option>
-                <option>Collaborate on an open-source project</option>
-                <option>Have a conversation</option>
-              </select>
+              <Select
+                client:load
+                id="I-want-to"
+                name="offer"
+                required
+                fullWidth
+                className="cui-mt-8"
+                options={[
+                  { value: "Discuss a role", label: "Discuss a role" },
+                  { value: "Collaborate on an open-source project", label: "Collaborate on an open-source project" },
+                  { value: "Have a conversation", label: "Have a conversation" },
+                ]}
+              />
             </div>
             <div class="cui-form-group">
               <Label color="primary" for="your-message">Your message:</Label>
-              <textarea class="form-control cui-mt-sm" id="your-message" rows="8" name="message" required
-              ></textarea>
+              <Textarea id="your-message" name="message" rows={8} required className="cui-mt-8" />
             </div>
             <Button type="submit" shape="pill" variant="outline" title="Send message">Send message</Button>
           </form>
         </Col>
         <Col lg={6} className="cui-flex cui-flex-col cui-justify-center">
           <div class="cui-text-center">
-            <Heading level={2} class="cui-mb-3xl">Or find me here:</Heading>
-            <Heading level={3} class="cui-flex cui-items-center cui-justify-center cui-gap-sm">
-                <Icon icon="envelope-regular" size="2xl" ariaHidden={true} className="cui-mt-xs" />
+            <Heading level={2} class="cui-mb-32">Or find me here:</Heading>
+            <Heading level={3} class="cui-flex cui-items-center cui-justify-center cui-gap-8">
+                <Icon icon="envelope-regular" size="2xl" ariaHidden={true} className="cui-mt-4" />
                 Email
             </Heading>
             <Paragraph>
               <a
                 href="mailto:silcremascoli@gmail.com"
-                class="contact-link">
+                class="cui-rounded-sm cui-transition-normal cui-text-primary-active cui-underline cui-hover-text-text">
                 silcremascoli@gmail.com
               </a>
             </Paragraph>
-            <Heading level={3} class="cui-flex cui-items-center cui-justify-center cui-gap-sm cui-mt-xl">
-                <Icon icon="linkedin" size="2xl" ariaHidden={true} className="cui-mt-xs" />
+            <Heading level={3} class="cui-flex cui-items-center cui-justify-center cui-gap-8 cui-mt-24">
+                <Icon icon="linkedin" size="2xl" ariaHidden={true} className="cui-mt-4" />
                 LinkedIn
             </Heading>
             <Paragraph>
               <a
                 href="https://www.linkedin.com/in/silvia-cremascoli/"
-                class="contact-link"
+                class="cui-rounded-sm cui-transition-normal cui-text-primary-active cui-underline cui-hover-text-text"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile of Silvia Cremascoli">@Silvia Cremascoli</a

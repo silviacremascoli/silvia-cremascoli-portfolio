@@ -8,7 +8,9 @@ const height = variant === "green" ? 100 : 75;
 ---
 
 <svg
-  class={`${variant}-curve`}
+  class:list={[
+    variant === "green" ? ["cui-bg-background", "cui-fill-secondary"] : ["cui-bg-secondary", "cui-fill-background"],
+  ]}
   xmlns="http://www.w3.org/2000/svg"
   width="100%"
   height={height}
