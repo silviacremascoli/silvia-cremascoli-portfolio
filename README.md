@@ -58,7 +58,6 @@ This portfolio serves as a digital CV and a showcase of the work I have built ac
 - `public/assets/images/` — project screenshots, logos, and portrait assets, served as-is
 - `astro.config.mjs` — Astro configuration
 - `netlify.toml` — Netlify build and caching configuration
-- `styles/bootstrap-5.3.2/` — original Bootstrap source tree, retained for reference
 
 ## Featured work
 
@@ -77,6 +76,40 @@ These projects demonstrate my ability to work with reusable UI components, APIs,
 ## Component library
 
 The project installs the [Core UI Library](https://github.com/silviacremascoli/core-ui-library) from GitHub (`github:silviacremascoli/core-ui-library#main`); its `prepare` script builds the package during `npm install`. Its stylesheet is imported site-wide from `src/layouts/Layout.astro`. Pages use library components for buttons, icons, and layout (`Button`, `Icon`, `Container`, `Row`, `Col` from `core-ui-library/vue`), while text goes through the local semantic components (`Heading`, `Paragraph`, `Subtitle`, `Caption`) in `src/components/` — thin wrappers around the library's `Typography`, with the library's type scale aligned to the portfolio design via scoped overrides in `src/styles/_base.scss`.
+
+## Case study: the Core UI Library's impact
+
+Baseline for all "before" numbers: commit `b95bc1d`, the parent of `433cf5e` — the first commit that added `core-ui-library` to `package.json`. "After" is the current `HEAD`. Before-state figures were read from git at the baseline commit; after-state figures come from the working tree and the `dist/` build output.
+
+### Code length
+
+| hand-written lines | before | after |
+|---|---|---|
+| SCSS | 950 | 865 |
+| HTML / Astro components | 612 | 673 |
+| JavaScript | 405 | 166 |
+| **total** | **1,967** | **1,704** |
+
+The markup count stays similar, but its nature changed: navigation and footer markup, previously duplicated across all three static HTML pages, now lives once in `Layout.astro`, `Nav.astro`, and `Footer.astro`, and the semantic text components are 14–17-line wrappers around the library's `Typography`. The repo also dropped the vendored Bootstrap source tree (746 files, ~160k lines, deleted in `c531509`) — the framework is now an npm dependency, not checked-in code.
+
+### Code maintenance
+
+- 13 source files import from `core-ui-library`, using 9 components (`Button`, `Icon`, `Container`, `Row`, `Col`, `Typography`, `Label`, `Input`, `Select`, `Textarea`)
+- 301 usages of 130 distinct `cui-*` utility classes (spacing, flex, alignment) — layout tweaks are declarative class changes instead of new SCSS
+- library updates are one-line dependency bumps (11 library-related commits so far, e.g. the `feat(package-lock): update core-ui-library` series)
+- redundant local code was deleted once the library covered it (`58a8f41` removed unused mixins); `src/styles/_base.scss` now only aligns the library's type scale to the portfolio theme
+- migration trail worth citing: `4ce199d` (buttons/icons), `96481f4` (margin classes), `6f8715f` (Container/Grid layout), `4166370` (contact form), `6109b49` (semantic text components)
+
+### Performance
+
+| payload | before (static site, no build step) | after (Astro build, `dist/`) |
+|---|---|---|
+| CSS | `bootstrap.min.css` 233 KB raw / 31 KB gzip + `portfolio.css` 15 KB / 3 KB gzip | one hashed bundle: 503 KB raw / 61 KB gzip (Bootstrap + Font Awesome + AOS + library 23 KB gzip + portfolio Sass) |
+| JS | `bootstrap.bundle.min.js` 24 KB gzip + ~4 KB custom scripts | per-page minified, hashed chunks |
+| images | PNG screenshots, unoptimized | hashed `.webp` variants via Astro's `Image` component |
+| caching | no fingerprinted assets | hashed filenames on every asset |
+
+Honest assessment: raw CSS/JS bytes are higher now because the Vue runtime and the full library stylesheet ship in the bundle. The measurable wins are cacheable hashed filenames, per-page code splitting, minification, WebP images, and zero vendored framework code.
 
 ## Run locally
 
