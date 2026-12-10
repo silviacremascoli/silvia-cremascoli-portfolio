@@ -28,6 +28,7 @@ export const skillGroups = [
       { name: "TYPO3", icon: "typo3" },
       { name: "JIRA", icon: "jira" },
       { name: "CONFLUENCE", icon: "confluence" },
+      { name: "DOCKER", icon: "docker" },
     ],
   },
   {
