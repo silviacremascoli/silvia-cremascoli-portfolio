@@ -85,18 +85,18 @@ Baseline for all "before" numbers: commit `b95bc1d`, the parent of `433cf5e` —
 
 | hand-written lines | before | after |
 |---|---|---|
-| SCSS | 950 | 865 |
-| HTML / Astro components | 612 | 673 |
+| SCSS | 950 | 488 |
+| HTML / Astro components | 612 | 712 |
 | JavaScript | 405 | 166 |
-| **total** | **1,967** | **1,704** |
+| **total** | **1,967** | **1,366** |
 
 The markup count stays similar, but its nature changed: navigation and footer markup, previously duplicated across all three static HTML pages, now lives once in `Layout.astro`, `Nav.astro`, and `Footer.astro`, and the semantic text components are 14–17-line wrappers around the library's `Typography`. The repo also dropped the vendored Bootstrap source tree (746 files, ~160k lines, deleted in `c531509`) — the framework is now an npm dependency, not checked-in code.
 
 ### Code maintenance
 
 - 13 source files import from `core-ui-library`, using 9 components (`Button`, `Icon`, `Container`, `Row`, `Col`, `Typography`, `Label`, `Input`, `Select`, `Textarea`)
-- 301 usages of 130 distinct `cui-*` utility classes (spacing, flex, alignment) — layout tweaks are declarative class changes instead of new SCSS
-- library updates are one-line dependency bumps (11 library-related commits so far, e.g. the `feat(package-lock): update core-ui-library` series)
+- 302 usages of 130 distinct `cui-*` utility classes (spacing, flex, alignment) — layout tweaks are declarative class changes instead of new SCSS
+- library updates are one-line dependency bumps (13 library-related commits so far — currently pinned at v0.4.1, e.g. the `feat(package-lock): update core-ui-library` series)
 - redundant local code was deleted once the library covered it (`58a8f41` removed unused mixins); `src/styles/_base.scss` now only aligns the library's type scale to the portfolio theme
 - migration trail worth citing: `4ce199d` (buttons/icons), `96481f4` (margin classes), `6f8715f` (Container/Grid layout), `4166370` (contact form), `6109b49` (semantic text components)
 
@@ -104,7 +104,7 @@ The markup count stays similar, but its nature changed: navigation and footer ma
 
 | payload | before (static site, no build step) | after (Astro build, `dist/`) |
 |---|---|---|
-| CSS | `bootstrap.min.css` 233 KB raw / 31 KB gzip + `portfolio.css` 15 KB / 3 KB gzip | one hashed bundle: 503 KB raw / 61 KB gzip (Bootstrap + Font Awesome + AOS + library 23 KB gzip + portfolio Sass) |
+| CSS | `bootstrap.min.css` 233 KB raw / 31 KB gzip + `portfolio.css` 15 KB / 3 KB gzip | one hashed bundle: 507 KB raw / 61 KB gzip (Bootstrap + Font Awesome + AOS + library 23 KB gzip + portfolio Sass) |
 | JS | `bootstrap.bundle.min.js` 24 KB gzip + ~4 KB custom scripts | per-page minified, hashed chunks |
 | images | PNG screenshots, unoptimized | hashed `.webp` variants via Astro's `Image` component |
 | caching | no fingerprinted assets | hashed filenames on every asset |
