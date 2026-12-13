@@ -2,7 +2,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "update:core-ui": "npm install core-ui-library@github:silviacremascoli/core-ui-library#main"
   },
   "devDependencies": {
     "sass": "^1.106.1"
